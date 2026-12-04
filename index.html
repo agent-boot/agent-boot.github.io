@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f0">
+  <meta name="description" content="为新机器准备好开发环境。选择 Windows、macOS 或 Linux，复制命令，使用 Agent Boot 检查并安装 AI 编程 Agent 和常用工具。">
+  <title>Agent Boot — 新机器，从这里开始。</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="module" src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#start">跳转到安装指引</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="Agent Boot 首页"><span class="brand-icon" aria-hidden="true">a<span>↗</span></span>agent boot<span class="brand-dot">.</span></a>
+    <nav aria-label="主导航">
+      <a href="#start">开始使用</a>
+      <a href="#how-it-works">工作方式</a>
+      <a class="github-link" href="https://github.com/agent-boot/agent-boot">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="status-dot" aria-hidden="true"></span> A SMALL START FOR YOUR NEXT BUILD</span>
+        <h1 id="hero-title">新机器，<br>从这里<span class="accent">开始。</span></h1>
+        <p class="hero-description">从空白环境，到准备就绪。<br>一个小工具，帮你检查环境、安装 AI 编程 Agent<br class="desktop-break"> 和常用开发工具。</p>
+        <a class="primary-link" href="#start">准备我的环境 <span aria-hidden="true">↗</span></a>
+        <div class="hero-footnote"><span>单文件运行</span><span>无需预装运行时</span><span>开源可检查</span></div>
+      </div>
+      <div class="hero-visual" aria-label="使用 Agent Boot 的三个步骤：检查环境，预览计划，按需安装">
+        <div class="visual-label"><span class="tiny-square"></span> YOUR WORKSPACE, BOOTING UP <span>01 / 03</span></div>
+        <div class="terminal-illustration">
+          <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>~/a-fresh-start</span><span>⌘</span></div>
+          <div class="terminal-content">
+            <p><span class="prompt">❯</span> agent-boot doctor</p>
+            <p class="terminal-comment"># 先看看，机器上已经有什么。</p>
+            <div class="illustration-row"><span class="check">✓</span><span>检查当前环境</span><span class="terminal-meta">inspect</span></div>
+            <div class="illustration-row"><span class="check">✓</span><span>保留已有工具</span><span class="terminal-meta">reuse</span></div>
+            <div class="illustration-row"><span class="check">✓</span><span>只安装缺失部分</span><span class="terminal-meta">install</span></div>
+            <p class="terminal-bottom"><span class="prompt">❯</span> 开始你的下一个项目<span class="cursor"></span></p>
+          </div>
+        </div>
+        <div class="floating-note"><span class="note-icon">↳</span><div>少一点环境准备。<br><strong>多一点开始构建。</strong></div></div>
+        <span class="visual-caption">ILLUSTRATION · 实际输出以 CLI 为准</span>
+      </div>
+    </section>
+
+    <div class="principles wrap" aria-label="产品特性"><span><i>01</i> 下载即用</span><span><i>02</i> 安装前可预览</span><span><i>03</i> 已有工具自动跳过</span><span><i>04</i> 安装后再次检查</span></div>
+
+    <section id="start" class="start-section wrap" aria-labelledby="start-title">
+      <div class="section-heading"><div><span class="eyebrow">LET’S GET YOU SET UP</span><h2 id="start-title">选好系统，复制，运行。</h2></div><p>在你要配置的那台机器上执行。</p></div>
+      <div class="setup-layout">
+        <aside class="setup-sidebar">
+          <div class="step-label"><span>1</span> 你的操作系统</div>
+          <div class="os-tabs" role="tablist" aria-label="选择操作系统" aria-orientation="vertical">
+            <button type="button" id="tab-windows" class="os-tab active" role="tab" aria-selected="true" aria-controls="platform-panel" data-os="windows"><span class="os-symbol" aria-hidden="true">⊞</span><span>Windows<small>PowerShell</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" id="tab-macos" class="os-tab" role="tab" aria-selected="false" aria-controls="platform-panel" tabindex="-1" data-os="macos"><span class="os-symbol mac-symbol" aria-hidden="true">⌘</span><span>macOS<small>终端 · zsh / bash</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+            <button type="button" id="tab-linux" class="os-tab" role="tab" aria-selected="false" aria-controls="platform-panel" tabindex="-1" data-os="linux"><span class="os-symbol" aria-hidden="true">&gt;_</span><span>Linux<small>终端 · sh / bash</small></span><span class="tab-arrow" aria-hidden="true">↗</span></button>
+          </div>
+          <p class="detect-note" id="detect-note">可手动切换目标系统。</p>
+          <div class="release-note"><span class="release-indicator" id="release-indicator" aria-hidden="true"></span><div><a id="release-status" href="https://github.com/agent-boot/agent-boot/releases" aria-live="polite">正在检查发布状态…</a><p id="release-description">安装包来自官方 GitHub Releases。</p></div></div>
+        </aside>
+
+        <div id="platform-panel" class="setup-panel" role="tabpanel" aria-labelledby="tab-windows" tabindex="0">
+          <div class="panel-heading"><div><span class="step-kicker">STEP 01</span><h3>先装好 Agent Boot</h3></div><span class="platform-badge" id="platform-badge">WINDOWS</span></div>
+          <p class="panel-description" id="platform-description">打开 PowerShell，粘贴下面的命令。脚本会识别系统架构，下载、校验并运行环境检查。</p>
+          <div class="code-block"><div class="code-toolbar"><span><span class="code-dot"></span><span id="shell-label">PowerShell</span></span><button type="button" class="copy-button" data-copy="bootstrap-command" aria-label="复制 Agent Boot 安装命令"><span aria-hidden="true">▢</span> 复制命令</button></div><pre><code id="bootstrap-command">irm https://agent-boot.github.io/install.ps1 | iex</code></pre></div>
+          <p class="install-detail" id="install-detail">安装到当前用户目录，无需预装 Git、Node.js 或 Go。首次使用需要能访问 GitHub。</p>
+          <div class="source-links">执行前可查看脚本：<a id="script-link" href="install.ps1">install.ps1 ↗</a><a href="https://github.com/agent-boot/agent-boot/releases">手动下载发布包 ↗</a></div>
+
+          <div class="step-divider"></div>
+          <div class="panel-heading"><div><span class="step-kicker">STEP 02</span><h3>再选你需要的工具</h3></div><span class="subtle-label">按需安装</span></div>
+          <fieldset class="tool-picker"><legend class="sr-only">选择工具</legend><label><input type="checkbox" name="tool" value="codex" checked><span>Codex <small>AI 编程 Agent</small></span><span class="checkbox-mark" aria-hidden="true">✓</span></label><label><input type="checkbox" name="tool" value="git" checked><span>Git <small>版本控制</small></span><span class="checkbox-mark" aria-hidden="true">✓</span></label></fieldset>
+          <div class="plan-toggle"><span>先看安装计划</span><label class="switch"><input id="dry-run" type="checkbox" checked><span class="switch-track" aria-hidden="true"></span><span class="sr-only">只预览，不安装</span></label><span class="toggle-explanation" id="plan-explanation">只预览，不安装</span></div>
+          <div class="code-block compact"><div class="code-toolbar"><span><span class="code-dot"></span>Agent Boot</span><button type="button" class="copy-button" data-copy="tool-command" aria-label="复制工具命令"><span aria-hidden="true">▢</span> 复制命令</button></div><pre><code id="tool-command">agent-boot install codex git --dry-run</code></pre></div>
+          <p class="command-help" id="command-help" aria-live="polite">预览安装来源和前置条件。确认后关闭预览开关，复制新的安装命令。</p>
+          <div class="extra-commands"><div><span>看看还能安装什么</span><code id="list-command">agent-boot list</code><button type="button" class="icon-copy" data-copy="list-command" aria-label="复制工具列表命令">复制</button></div><div><span>检查工具是否就绪</span><code id="doctor-command">agent-boot doctor</code><button type="button" class="icon-copy" data-copy="doctor-command" aria-label="复制环境检查命令">复制</button></div></div>
+        </div>
+      </div>
+      <noscript><p class="noscript-note">交互功能需要 JavaScript。上方展示 Windows 命令；macOS / Linux 可运行 <code>curl -fsSL https://agent-boot.github.io/install.sh | sh</code>，然后通过 <code>"$HOME/.local/bin/agent-boot" list</code> 查看工具。首个正式版本发布后安装命令才可用。</p></noscript>
+    </section>
+
+    <section id="how-it-works" class="how-section wrap" aria-labelledby="how-title"><div class="section-heading"><div><span class="eyebrow">PREDICTABLE BY DESIGN</span><h2 id="how-title">每一步，都知道会发生什么。</h2></div></div><div class="feature-grid"><article><span class="feature-number">01 / CHECK</span><h3>先检查，再行动。</h3><p>先检测工具是否可用。已有的工具直接跳过，已有 npm 交给 CLI 检测并复用。</p></article><article><span class="feature-number">02 / PREVIEW</span><h3>安装计划，看得见。</h3><p>用 <code>--dry-run</code> 查看安装来源、前置条件与执行计划，再决定是否继续。</p></article><article><span class="feature-number">03 / VERIFY</span><h3>装完，也要确认。</h3><p>引导脚本校验发布文件的 SHA-256；CLI 安装工具后再次检查可用状态。</p></article></div></section>
+
+    <section class="faq-section wrap" aria-labelledby="faq-title"><div><span class="eyebrow">A FEW THINGS TO KNOW</span><h2 id="faq-title">开始之前，<br>你可能想知道。</h2></div><div class="faq-list"><details><summary>需要先安装 Node.js 或 Go 吗？<span>+</span></summary><p>运行 Agent Boot 不需要语言运行时。具体工具可能有自己的依赖；执行 <code>install … --dry-run</code> 可先看前置条件。已有可用的 npm 应由 CLI 复用。</p></details><details><summary>支持哪些架构？<span>+</span></summary><p>引导脚本识别 Windows、macOS、Linux 的 x64（amd64）和 ARM64。实际可下载的平台以 Releases 的文件为准；没有对应发布包时会停止并提示。Linux 二进制应为静态构建，具体发行版的工具安装支持以 <code>list</code> 输出为准。</p></details><details><summary>国内网络下载不了怎么办？<span>+</span></summary><p>引导脚本从 GitHub Releases 下载 Agent Boot，需要当前终端能访问 GitHub，可沿用终端已有的网络代理。具体开发工具是否支持镜像由 CLI 决定；可用镜像时无需额外填写代理地址。本站不通过第三方下载代理分发二进制。</p></details><details><summary>命令找不到，或者需要管理员权限？<span>+</span></summary><p>Windows 安装到 <code>%LOCALAPPDATA%\Programs\AgentBoot</code>，并添加到用户 PATH，当前 PowerShell 即时生效。macOS / Linux 安装到 <code>~/.local/bin</code>；本页后续命令使用完整路径，可直接运行。需要简写时执行 <code>export PATH="$HOME/.local/bin:$PATH"</code>，并把它加入 shell 配置。具体工具可能需要提权，按 CLI 的实际提示操作。</p></details><details><summary>安装 Agent 就能直接使用了吗？<span>+</span></summary><p>安装完成后，Agent 可能还需要登录账号、配置 API 凭据或模型。Agent Boot 负责准备工具，后续使用请按对应工具的指引完成。</p></details></div></section>
+    <section class="closing wrap"><span class="closing-mark" aria-hidden="true">↗</span><div><h2>环境就绪。接下来，开始构建。</h2><p>从一台新机器，到你的下一个想法。</p></div><a href="#start">回到安装指引 <span aria-hidden="true">↑</span></a></section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand footer-brand" href="./">agent boot<span class="brand-dot">.</span></a><span>Small tool. Fresh start.</span><div><a href="https://github.com/agent-boot/agent-boot.github.io">站点源码 ↗</a><a href="https://github.com/agent-boot/agent-boot/issues">反馈问题 ↗</a></div></footer>
+  <div id="copy-feedback" class="toast" role="status" aria-live="polite" hidden>命令已复制</div>
+  <dialog id="copy-dialog"><h2>手动复制命令</h2><p>浏览器没有授予剪贴板权限。选中下面的命令后复制。</p><textarea id="manual-command" readonly aria-label="待复制的命令"></textarea><button type="button" id="close-copy-dialog">关闭</button></dialog>
+</body>
+</html>
