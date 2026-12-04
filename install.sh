@@ -1,6 +1,6 @@
 #!/bin/sh
 # Install the official Agent Boot binary for the current user.
-# Release contract: agent-boot-{darwin,linux}-{amd64,arm64} + checksums.txt.
+# Release contract: agent-boot-{darwin,linux}-{amd64,arm64} + SHA256SUMS.
 # Keep all work inside a subshell so piping to sh does not change the caller.
 main() (
   set -eu
@@ -47,8 +47,8 @@ main() (
   esac
   base="$repo/releases/download/$tag"
   download "$base/$asset" "$temp_dir/$asset" || fail "版本 $tag 没有可下载的 $asset，或 GitHub 网络不可达。请查看 $repo/releases/tag/$tag"
-  download "$base/checksums.txt" "$temp_dir/checksums.txt" || fail '缺少 checksums.txt 或下载失败，已停止安装。'
-  expected=$(awk -v name="$asset" '{ file=$2; sub(/^\*/, "", file); if (file == name) print tolower($1) }' "$temp_dir/checksums.txt")
+  download "$base/SHA256SUMS" "$temp_dir/SHA256SUMS" || fail '缺少 SHA256SUMS 或下载失败，已停止安装。'
+  expected=$(awk -v name="$asset" '{ file=$2; sub(/^\*/, "", file); if (file == name) print tolower($1) }' "$temp_dir/SHA256SUMS")
   [ "${#expected}" -eq 64 ] || fail '校验文件缺少当前二进制的唯一 SHA-256，已停止安装。'
   case "$expected" in *[!0-9a-f]*) fail 'SHA-256 格式无效，已停止安装。' ;; esac
   case "$hash_tool" in

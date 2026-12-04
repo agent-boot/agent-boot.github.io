@@ -26,11 +26,21 @@ test('generate usable platform commands and restrict selection to supported tool
 test('a release is ready only when a matching raw binary and checksum manifest exist', () => {
   const release = names => ({ tag_name: 'v0.1.0', assets: names.map(name => ({ name })) });
   assert.deepEqual(availablePlatforms(null), []);
-  assert.deepEqual(availablePlatforms(release(['checksums.txt'])), []);
+  assert.deepEqual(availablePlatforms(release(['SHA256SUMS'])), []);
   assert.deepEqual(availablePlatforms(release(['agent-boot-windows-amd64.exe'])), []);
-  assert.deepEqual(availablePlatforms(release(['checksums.txt', 'agent-boot-linux-amd64.tar.gz'])), []);
-  const complete = release(['checksums.txt', 'agent-boot-windows-amd64.exe', 'agent-boot-darwin-arm64', 'agent-boot-linux-amd64']);
+  assert.deepEqual(availablePlatforms(release(['SHA256SUMS', 'agent-boot-linux-amd64.tar.gz'])), []);
+  const complete = release(['SHA256SUMS', 'agent-boot-windows-amd64.exe', 'agent-boot-darwin-arm64', 'agent-boot-linux-amd64']);
   assert.deepEqual(availablePlatforms(complete), ['windows', 'macos', 'linux']);
   assert.deepEqual(availablePlatforms({ ...complete, prerelease: true }), []);
   assert.deepEqual(availablePlatforms({ ...complete, draft: true }), []);
+});
+
+test('recognize the seven assets actually published in v0.1.0', () => {
+  const assets = [
+    'agent-boot-darwin-amd64', 'agent-boot-darwin-arm64',
+    'agent-boot-linux-amd64', 'agent-boot-linux-arm64',
+    'agent-boot-windows-amd64.exe', 'agent-boot-windows-arm64.exe', 'SHA256SUMS',
+  ].map(name => ({ name }));
+  assert.deepEqual(availablePlatforms({ tag_name: 'v0.1.0', assets }), ['windows', 'macos', 'linux']);
+  assert.deepEqual(availablePlatforms({ tag_name: 'v0.1.0', assets: assets.filter(asset => asset.name !== 'SHA256SUMS') }), []);
 });

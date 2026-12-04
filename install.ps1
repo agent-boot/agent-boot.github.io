@@ -1,6 +1,6 @@
 # Install the official Agent Boot binary for the current Windows user.
 # Compatible with Windows PowerShell 5.1 and PowerShell 7.
-# Release contract: agent-boot-windows-{amd64,arm64}.exe + checksums.txt.
+# Release contract: agent-boot-windows-{amd64,arm64}.exe + SHA256SUMS.
 function Install-AgentBoot {
     [CmdletBinding()]
     param()
@@ -31,12 +31,12 @@ function Install-AgentBoot {
         if ($tag -notmatch '^[A-Za-z0-9._-]+$') { throw '发布标签格式不受支持，请到 Releases 手动下载。' }
         $base = "$repo/releases/download/$tag"
         $binary = Join-Path $tempDir $asset
-        $checksums = Join-Path $tempDir 'checksums.txt'
+        $checksums = Join-Path $tempDir 'SHA256SUMS'
         try {
             Invoke-WebRequest -UseBasicParsing -Uri "$base/$asset" -OutFile $binary -TimeoutSec 180
-            Invoke-WebRequest -UseBasicParsing -Uri "$base/checksums.txt" -OutFile $checksums -TimeoutSec 60
+            Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS" -OutFile $checksums -TimeoutSec 60
         } catch {
-            throw "无法下载 $asset 或 checksums.txt，已停止安装。请查看 $repo/releases/tag/$tag。$($_.Exception.Message)"
+            throw "无法下载 $asset 或 SHA256SUMS，已停止安装。请查看 $repo/releases/tag/$tag。$($_.Exception.Message)"
         }
         $pattern = '^([A-Fa-f0-9]{64})\s+\*?' + [regex]::Escape($asset) + '\s*$'
         $hashes = @(Get-Content -LiteralPath $checksums | ForEach-Object { if ($_ -match $pattern) { $Matches[1] } })

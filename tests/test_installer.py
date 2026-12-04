@@ -38,7 +38,7 @@ binary = %r
 if mode == 'unrunnable': binary = b'#!/bin/sh\\nexit 126\\n'
 if url.endswith('/latest'):
     out.write_text(json.dumps({'tag_name': 'v0.1.0' if mode != 'bad-tag' else '../../malicious'}))
-elif url.endswith('/checksums.txt'):
+elif url.endswith('/SHA256SUMS'):
     arch = 'arm64' if os.environ['TEST_ARCH'] in ('arm64', 'aarch64') or os.environ['TEST_ROSETTA'] == '1' else 'amd64'
     system = 'darwin' if os.environ['TEST_OS'] == 'Darwin' else 'linux'
     name = 'agent-boot-' + system + '-' + arch

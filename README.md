@@ -31,9 +31,9 @@ Unix 安装位置为 `~/.local/bin/agent-boot`，网页后续命令使用完整�
 
 ## 与 CLI Release 的文件约定
 
-建站时 CLI 仓库尚无正式 Release。**网站上线不等于 CLI 已可下载。** 页面会查询最新正式 Release；没有版本时明确显示“首个正式版本准备中”。引导脚本在发布前会清晰报错，不会声称安装成功。
+CLI 已发布 [v0.1.0](https://github.com/agent-boot/agent-boot/releases/tag/v0.1.0)，包含六个平台的二进制和 `SHA256SUMS`。页面查询最新正式 Release 并检查对应平台文件与校验清单；没有正式版本时显示“首个正式版本准备中”。Linux 首版仅支持 Ubuntu / Debian。
 
-CLI 仓库发布时，上传下列单文件二进制和 `checksums.txt`。命名是这两个仓库之间的明确接口，改名需同步脚本、网页检测和测试。
+CLI 仓库发布时，上传下列单文件二进制和 `SHA256SUMS`。命名以 CLI 的实际构建脚本与 Release 为准，改名需同步引导脚本、网页检测和测试。
 
 | 系统 | 架构 | Release 文件名 |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ CLI 仓库发布时，上传下列单文件二进制和 `checksums.txt`。命名
 | Linux | x64 | `agent-boot-linux-amd64` |
 | Linux | ARM64 | `agent-boot-linux-arm64` |
 
-发布标签仅支持字母、数字、点、下划线和连字符，如 `v0.1.0`。必须是正式 Release；draft / prerelease 不参与 latest 下载。二进制直接上传，不使用 zip 或 tar.gz，Linux 使用 `CGO_ENABLED=0` 构建。`checksums.txt` 使用标准 sha256sum 格式，每个文件恰好一条记录：
+发布标签仅支持字母、数字、点、下划线和连字符，如 `v0.1.0`。必须是正式 Release；draft / prerelease 不参与 latest 下载。二进制直接上传，不使用 zip 或 tar.gz，Linux 使用 `CGO_ENABLED=0` 构建。`SHA256SUMS` 使用标准 sha256sum 格式，每个文件恰好一条记录：
 
 ```text
 <64 位 SHA-256 十六进制值>  agent-boot-linux-amd64
@@ -69,5 +69,7 @@ sh -n install.sh
 ```
 
 Node 测试覆盖系统识别、命令生成、发布文件判断。Python 测试使用本地模拟的网络响应与二进制，验证 Unix 两种操作系统、两种架构、Rosetta、安装路径含空格、缺少发布、校验失败、无匹配清单、不可运行文件和旧版本保留。它不会联网或安装真实开发工具。
+
+2026-12-04 已用 `v0.1.0` 的真实 Linux amd64 发布包完成下载、`SHA256SUMS` 校验、临时用户目录（路径含空格）安装和 `doctor` 检查，安装脚本返回 0，安装后的 `--version` 显示 `agent-boot 0.1.0`。另外验证了 `list --lang zh`、`list --lang en` 和 `install codex git --dry-run --mirror npmmirror --lang zh`；预览未向隔离的 HOME 写入内容。没有在此次验证中实际安装 Codex、Git 等开发工具。
 
 PowerShell 脚本需要在真实 Windows / Windows PowerShell 5.1 与 PowerShell 7 上做下载、用户 PATH 和可执行文件验证；Linux 上的测试不代表已经完成 Windows 实机验证。浏览器核对三系统切换、工具选择、预览开关、复制成功与权限拒绝回退、移动端布局与键盘导航。

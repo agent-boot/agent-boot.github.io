@@ -20,8 +20,8 @@ export const platforms = {
     name: 'Linux', badge: 'LINUX', shell: '终端 · sh / bash', script: 'install.sh',
     bootstrap: `curl -fsSL ${SITE}/install.sh | sh`,
     binary: '"$HOME/.local/bin/agent-boot"',
-    description: '打开终端，粘贴下面的命令。脚本会识别 x64 / ARM64，下载、校验并运行环境检查。需要 curl 和 SHA-256 校验工具。',
-    detail: '安装到 ~/.local/bin，无需 sudo。工具安装是否支持当前发行版，以 agent-boot list 的结果为准。',
+    description: '在 Ubuntu / Debian 打开终端，粘贴下面的命令。脚本会识别 x64 / ARM64，下载、校验并运行环境检查。需要 curl 和 SHA-256 校验工具。',
+    detail: '安装到 ~/.local/bin，无需 sudo。CLI 首版仅支持 Ubuntu / Debian；安装系统工具时可能需要 sudo。',
   },
 };
 
@@ -44,7 +44,7 @@ export function buildCommand(os, tools, dryRun) {
 export function availablePlatforms(release) {
   if (!release || release.draft || release.prerelease || !release.tag_name) return [];
   const names = new Set((release.assets || []).map(asset => asset.name));
-  if (!names.has('checksums.txt')) return [];
+  if (!names.has('SHA256SUMS')) return [];
   return Object.keys(platforms).filter(os => {
     const target = os === 'macos' ? 'darwin' : os;
     return ['amd64', 'arm64'].some(arch => names.has(`agent-boot-${target}-${arch}${os === 'windows' ? '.exe' : ''}`));
@@ -72,7 +72,7 @@ export function init(doc = document, nav = navigator) {
     } else {
       const ready = availablePlatforms(releaseState.release);
       status.textContent = `${releaseState.release.tag_name} · ${ready.includes(current) ? '可下载安装' : '当前平台暂缺发布包'}`;
-      description.textContent = ready.includes(current) ? '脚本自动识别架构；以对应架构的发布文件为准。' : '请查看 Releases，确认所需平台的二进制和 checksums.txt。';
+      description.textContent = ready.includes(current) ? '脚本自动识别架构；以对应架构的发布文件为准。' : '请查看 Releases，确认所需平台的二进制和 SHA256SUMS。';
       get('release-indicator').classList.toggle('ready', ready.includes(current));
     }
   }
