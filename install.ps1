@@ -62,7 +62,7 @@ function Install-AgentBoot {
         $env:Path = $installDir + ';' + $env:Path
         Write-Host "`n已安装 $tag 到 $destination（SHA-256 已校验）。`n"
         & $destination doctor
-        if ($LASTEXITCODE -ne 0) { Write-Host '`n环境检查发现缺失项；可通过 list 查看支持的工具，再按需安装。' }
+        if ($LASTEXITCODE -ne 0) { Write-Host "`n环境检查发现缺失项；可通过 list 查看支持的工具，再按需安装。" }
         Write-Host "`n下一步可复制运行：`n  agent-boot install codex git --dry-run"
     } finally {
         Remove-Item -LiteralPath $tempDir -Recurse -Force -ErrorAction SilentlyContinue

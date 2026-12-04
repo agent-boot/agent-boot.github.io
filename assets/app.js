@@ -82,7 +82,8 @@ export function init(doc = document, nav = navigator) {
     const dryRun = get('dry-run').checked;
     get('tool-command').textContent = buildCommand(current, selected, dryRun);
     get('plan-explanation').textContent = dryRun ? '只预览，不安装' : '执行安装';
-    get('command-help').textContent = !selected.length ? '还没有选择工具。先查看当前平台支持的工具列表。' : dryRun ? '预览安装来源和前置条件。确认后关闭预览开关，复制新的安装命令。' : '按 Codex、Git 的顺序安装缺失工具，跳过已有工具，并在安装后检查。';
+    const names = ['codex', 'git'].filter(tool => selected.includes(tool)).map(tool => tool === 'codex' ? 'Codex' : 'Git');
+    get('command-help').textContent = !selected.length ? '还没有选择工具。先查看当前平台支持的工具列表。' : dryRun ? '预览安装来源和前置条件。确认后关闭预览开关，复制新的安装命令。' : `按顺序安装 ${names.join('、')}，跳过已有工具，并在安装后检查。`;
     get('list-command').textContent = `${platforms[current].binary} list`;
     get('doctor-command').textContent = `${platforms[current].binary} doctor`;
   }
